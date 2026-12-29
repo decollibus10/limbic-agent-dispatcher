@@ -1,4 +1,47 @@
-# LIMBIC — an endocrine dispatch layer for an agent fleet
+# 🧠 LIMBIC: a mood-inspired dispatcher for teams of AI agents
+
+**LIMBIC is a Python tool for people running several AI agents (AI programs that carry out tasks on their own). It keeps track of how recent work went and recommends which job the team should pick up next.**
+
+## 💡 Why it matters
+
+When many AI agents share a to-do list, something has to decide what gets done first. LIMBIC makes that choice based on results: it favors work that has gone surprisingly well, trusts agents that keep delivering, and pulls back when work keeps stalling.
+
+## ✅ What it does
+
+- 📊 **Tracks seven "hormone" signals** (dopamine, cortisol, serotonin, adrenaline, oxytocin, testosterone, melatonin), each a 0–100 score that stands for things like motivation, stress, patience, trust, risk appetite, and tiredness.
+- 🏆 **Ranks candidate tasks** and gives a one-line reason for each score.
+- 🛡️ **Resists gaming:** repeating the same easy win pays out less each time, and every value stays inside fixed limits.
+- 🎚️ **Modes and personas:** switchable states such as exploration, verification-heavy, or low power, each with an intensity, a time limit, and an off switch.
+- 😴 **Dreams:** when things are idle, it replays the day's results and slowly retunes its own settings.
+- 💊 **Simulated compounds:** models effects such as caffeine or melatonin on the signals, for experimentation.
+- 🔌 **MCP server:** lets AI apps talk to LIMBIC through MCP (Model Context Protocol, a standard way to connect tools to AI apps). See [MCP-README.md](MCP-README.md).
+
+LIMBIC only advises. It never starts agents, sends messages, or spends money. It ships in **Observe mode**, where its recommendations are logged and the dispatcher can override them.
+
+## 🚀 How to try it
+
+LIMBIC uses only the Python standard library, so there is nothing to install.
+
+```bash
+# see the current state of the signals
+python3 endocrine.py state
+
+# rank candidate work under the current state
+python3 endocrine.py recommend candidates.json
+
+# log what happened (this is what moves the signals)
+python3 endocrine.py event task_success --lane hermes-sf \
+    --task-class rea-probe --value 60 --predicted 25
+
+# run the self-test
+python3 test_run.py > test-output.txt
+```
+
+Candidates are JSON: `{name, lane, task_class, value, novelty, effort}`.
+
+## 🔧 For developers
+
+The sections below are the original technical notes.
 
 LIMBIC gives an agent fleet something like a hormonal system. Not rewards —
 **state that changes how much things are worth.** A fleet running LIMBIC
@@ -185,3 +228,8 @@ Runtime state is **not** versioned: `hormones.json`, `events.jsonl`,
 program. The engine regenerates `hormones.json` at set points on first
 run, so a fresh clone is runnable immediately. (`test-output.txt` *is*
 tracked — it's the proof the dynamics work.)
+
+
+---
+
+🏷️ **Keywords:** AI agents, agentic AI, multi-agent systems, agent orchestration, agent dispatch, AI agent memory, MCP, Model Context Protocol, Python, automation, LLM agents
