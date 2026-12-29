@@ -8,17 +8,17 @@ When many AI agents share a to-do list, something has to decide what gets done f
 
 ## ✅ What it does
 
-- 📊 **Tracks seven "hormone" signals** (dopamine, cortisol, serotonin, adrenaline, oxytocin, testosterone, melatonin), each a 0–100 score that stands for things like motivation, stress, patience, trust, risk appetite, and tiredness.
-- 🏆 **Ranks candidate tasks** and gives a one-line reason for each score.
-- 🛡️ **Resists gaming:** repeating the same easy win pays out less each time, and every value stays inside fixed limits.
-- 🎚️ **Modes and personas:** switchable states such as exploration, verification-heavy, or low power, each with an intensity, a time limit, and an off switch.
-- 😴 **Dreams:** when things are idle, it replays the day's results and slowly retunes its own settings.
-- 💊 **Simulated compounds:** models effects such as caffeine or melatonin on the signals, for experimentation.
-- 🔌 **MCP server:** lets AI apps talk to LIMBIC through MCP (Model Context Protocol, a standard way to connect tools to AI apps). See [MCP-README.md](MCP-README.md).
+- **Tracks seven "hormone" signals** (dopamine, cortisol, serotonin, adrenaline, oxytocin, testosterone, melatonin), each a 0–100 score that stands for things like motivation, stress, patience, trust, risk appetite, and tiredness.
+- **Ranks candidate tasks** and gives a one-line reason for each score.
+- **Resists gaming:** repeating the same easy win pays out less each time, and every value stays inside fixed limits.
+- **Modes and personas:** switchable states such as exploration, verification-heavy, or low power, each with an intensity, a time limit, and an off switch.
+- **Dreams:** when things are idle, it replays the day's results and slowly retunes its own settings.
+- **Simulated compounds:** models effects such as caffeine or melatonin on the signals, for experimentation.
+- **MCP server:** lets AI apps talk to LIMBIC through MCP (Model Context Protocol, a standard way to connect tools to AI apps). See [MCP-README.md](MCP-README.md).
 
 LIMBIC only advises. It never starts agents, sends messages, or spends money. It ships in **Observe mode**, where its recommendations are logged and the dispatcher can override them.
 
-## 🚀 How to try it
+## How to try it
 
 LIMBIC uses only the Python standard library, so there is nothing to install.
 
@@ -39,7 +39,7 @@ python3 test_run.py > test-output.txt
 
 Candidates are JSON: `{name, lane, task_class, value, novelty, effort}`.
 
-## 🔧 For developers
+## For developers
 
 The sections below are the original technical notes.
 
@@ -232,4 +232,4 @@ tracked — it's the proof the dynamics work.)
 
 ---
 
-🏷️ **Keywords:** AI agents, agentic AI, multi-agent systems, agent orchestration, agent dispatch, AI agent memory, MCP, Model Context Protocol, Python, automation, LLM agents
+**Keywords:** AI agents, agentic AI, multi-agent systems, agent orchestration, agent dispatch, AI agent memory, MCP, Model Context Protocol, Python, automation, LLM agents
